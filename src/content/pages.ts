@@ -88,14 +88,14 @@ export const PAGE_TRAVAUX = {
   meta: {
     titre: { fr: "Travaux", en: "Work" },
     description: {
-      fr: "Simulateurs de prospective portés d'Excel vers le navigateur, pipelines de données à grande échelle et systèmes de recherche augmentée.",
-      en: "Foresight simulators ported from Excel to the browser, large-scale data pipelines and retrieval-augmented search systems.",
+      fr: "Simulateurs de prospective portés d'Excel vers le navigateur, pipelines de données à grande échelle, recherche augmentée et reconnaissance de gestes au radar.",
+      en: "Foresight simulators ported from Excel to the browser, large-scale data pipelines, retrieval-augmented search and radar gesture recognition.",
     },
   } satisfies Meta,
   titre: { fr: "Travaux", en: "Work" },
   chapeau: {
-    fr: "Quatre chantiers, un même geste : prendre un modèle enfermé dans un outil que peu de gens peuvent ouvrir, et le rendre manipulable par tous, sans perdre en fidélité.",
-    en: "Four projects, one same move: take a model locked inside a tool few people can open, and make it something anyone can handle, without losing fidelity.",
+    fr: "Quatre chantiers partagent un même geste : prendre un modèle enfermé dans un outil que peu de gens peuvent ouvrir, et le rendre manipulable par tous, sans perdre en fidélité. Le cinquième est mon premier concours de machine learning.",
+    en: "Four projects share one same move: take a model locked inside a tool few people can open, and make it something anyone can handle, without losing fidelity. The fifth is my first machine-learning competition.",
   },
 } as const;
 

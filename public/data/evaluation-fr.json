@@ -1,59 +1,59 @@
 {
   "langue": "fr",
   "modele": "Xenova/paraphrase-multilingual-MiniLM-L12-v2",
-  "passages": 59,
+  "passages": 69,
   "seuil": 0.22,
   "bilan": {
     "k": 4,
     "avecReponse": 14,
     "sansReponse": 4,
     "rappel": 0.7857142857142857,
-    "mrr": 0.5535714285714286,
-    "precision": 0.2777777777777778,
+    "mrr": 0.505952380952381,
+    "precision": 0.24074074074074073,
     "silence": 0.75
   },
   "courbe": [
     {
       "seuil": 0.14,
       "rappel": 0.7857,
-      "silence": 0.25,
-      "precision": 0.2679
+      "silence": 0,
+      "precision": 0.2321
     },
     {
       "seuil": 0.18,
       "rappel": 0.7857,
       "silence": 0.5,
-      "precision": 0.2727
+      "precision": 0.2364
     },
     {
       "seuil": 0.22,
       "rappel": 0.7857,
       "silence": 0.75,
-      "precision": 0.2778
+      "precision": 0.2407
     },
     {
       "seuil": 0.26,
       "rappel": 0.7857,
       "silence": 0.75,
-      "precision": 0.283
+      "precision": 0.2453
     },
     {
       "seuil": 0.3,
       "rappel": 0.7143,
       "silence": 0.75,
-      "precision": 0.2745
+      "precision": 0.2353
     },
     {
       "seuil": 0.34,
       "rappel": 0.7143,
       "silence": 0.75,
-      "precision": 0.2667
+      "precision": 0.25
     },
     {
       "seuil": 0.38,
       "rappel": 0.5714,
       "silence": 0.75,
-      "precision": 0.2222
+      "precision": 0.2105
     },
     {
       "seuil": 0.42,
@@ -161,10 +161,10 @@
           "attendu": true
         },
         {
-          "id": "suite-simulateurs-prospective-decision-1",
-          "source": "Une suite de simulateurs de prospective",
-          "score": 0.3122,
-          "attendu": true
+          "id": "radar-activites-decision-0",
+          "source": "Reconnaître des gestes au radar",
+          "score": 0.3586,
+          "attendu": false
         }
       ],
       "attendus": [
@@ -172,12 +172,26 @@
         "methode-garde",
         "suite-simulateurs-prospective-decision-1"
       ],
-      "manques": [],
+      "manques": [
+        "suite-simulateurs-prospective-decision-1"
+      ],
       "rang": 2
     },
     {
       "id": "formation",
       "rendus": [
+        {
+          "id": "radar-activites-decision-0",
+          "source": "Reconnaître des gestes au radar",
+          "score": 0.3964,
+          "attendu": false
+        },
+        {
+          "id": "radar-activites-resume",
+          "source": "Reconnaître des gestes au radar",
+          "score": 0.393,
+          "attendu": false
+        },
         {
           "id": "parcours-Licence MIASHS, parcours",
           "source": "Parcours",
@@ -189,26 +203,16 @@
           "source": "Présentation",
           "score": 0.3574,
           "attendu": false
-        },
-        {
-          "id": "parcours-Master 1 · AI Engineer",
-          "source": "Parcours",
-          "score": 0.3269,
-          "attendu": true
-        },
-        {
-          "id": "suite-simulateurs-prospective-role",
-          "source": "Une suite de simulateurs de prospective",
-          "score": 0.3183,
-          "attendu": false
         }
       ],
       "attendus": [
         "parcours-Master 1 · AI Engineer",
         "parcours-Licence MIASHS, parcours"
       ],
-      "manques": [],
-      "rang": 1
+      "manques": [
+        "parcours-Master 1 · AI Engineer"
+      ],
+      "rang": 3
     },
     {
       "id": "agents-de-code",
@@ -561,9 +565,9 @@
           "attendu": false
         },
         {
-          "id": "mon-rag-domaines",
-          "source": "Un RAG écrit à la main",
-          "score": 0.4001,
+          "id": "radar-activites-resume",
+          "source": "Reconnaître des gestes au radar",
+          "score": 0.4166,
           "attendu": false
         }
       ],

@@ -38,6 +38,7 @@ export const UI = {
   diffusion: { fr: "Diffusion", en: "Disclosure" },
   stack: { fr: "Stack", en: "Stack" },
   depotPublic: { fr: "Dépôt public", en: "Public repository" },
+  depotPrive: { fr: "Dépôt privé", en: "Private repository" },
   sousAnonymat: {
     fr: "Présenté sous anonymat, à la demande du commanditaire",
     en: "Presented anonymously, at the client's request",

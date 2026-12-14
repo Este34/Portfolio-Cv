@@ -94,7 +94,9 @@ export default async function PageTravail({ params }: PageProps<"/[langue]/trava
             <dd className="text-texte-attenue text-sm">
               {travail.confidentialite === "public"
                 ? t(UI.depotPublic, langue)
-                : t(UI.sousAnonymat, langue)}
+                : travail.confidentialite === "prive"
+                  ? t(UI.depotPrive, langue)
+                  : t(UI.sousAnonymat, langue)}
             </dd>
           </div>
           <div className="flex gap-4 py-3">

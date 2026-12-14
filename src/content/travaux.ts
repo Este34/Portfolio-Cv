@@ -19,7 +19,8 @@ import { EMPLOYEUR } from "../lib/site.ts";
  * traduire n'aurait pas de sens.
  */
 
-export type Confidentialite = "public" | "anonymise";
+/** « prive » : le travail est nommé, mais son dépôt ne peut pas être ouvert. */
+export type Confidentialite = "public" | "prive" | "anonymise";
 
 export type Chiffre = {
   valeur: Bilingue;
@@ -611,6 +612,135 @@ export const TRAVAUX: readonly Travail[] = [
     liens: {
       depot: "https://github.com/Este34/mon-rag",
     },
+  },
+
+  {
+    slug: "radar-activites",
+    titre: { fr: "Reconnaître des gestes au radar", en: "Recognising gestures by radar" },
+    sousTitre: {
+      fr: "Six activités humaines, dont la chute, sans caméra ni réseau de neurones",
+      en: "Six human activities, falls included, with no camera and no neural network",
+    },
+    resume: {
+      fr: "Un modèle qui distingue six gestes du quotidien à partir du signal brut d'un radar, conçu pour un hackathon étudiant. Score F1 de 0,892 sur le test final, 11e sur 12. L'étude de cas revient sur l'écart entre ma validation et ce test.",
+      en: "A model that tells six everyday gestures apart from raw radar signal, built for a student hackathon. F1 score of 0.892 on the final test, 11th out of 12. The case study looks at the gap between my validation and that test.",
+    },
+    annee: "2026",
+    role: {
+      fr: "Premier concours de machine learning. Choix des pistes et arbitrages, code écrit avec des agents",
+      en: "First machine-learning competition. Choice of leads and trade-offs, code written with agents",
+    },
+    confidentialite: "prive",
+    rang: 5,
+    domaines: [
+      { fr: "Apprentissage automatique", en: "Machine learning" },
+      { fr: "Traitement du signal", en: "Signal processing" },
+    ],
+    stack: ["Python", "LightGBM", "scikit-learn", "NumPy", "SciPy", "InterpretML"],
+    chiffres: [
+      {
+        valeur: { fr: "0,892", en: "0.892" },
+        libelle: { fr: "F1 macro, test final", en: "macro F1, final test" },
+        note: {
+          fr: "moyenne des six activités, 1 étant parfait",
+          en: "averaged over the six activities, 1 being perfect",
+        },
+      },
+      {
+        valeur: { fr: "0,945", en: "0.945" },
+        libelle: { fr: "F1 macro, ma validation", en: "macro F1, my validation" },
+        note: {
+          fr: "0,707 pour le modèle de départ fourni",
+          en: "0.707 for the starter model provided",
+        },
+      },
+      {
+        valeur: { fr: "148 / 150", en: "148 of 150" },
+        libelle: { fr: "chutes retrouvées", en: "falls detected" },
+        note: {
+          fr: "en validation, dans une pièce jamais vue",
+          en: "in validation, in a room never seen before",
+        },
+      },
+      {
+        valeur: { fr: "11e / 12", en: "11th of 12" },
+        libelle: { fr: "au classement final", en: "in the final ranking" },
+        note: { fr: "7e au classement public", en: "7th on the public leaderboard" },
+      },
+    ],
+    contexte: {
+      fr: "Un radar peut signaler une chute sans filmer la personne. Le hackathon Deep.Lab, à l'université Paris 8, demandait de reconnaître six activités à partir d'un tel signal : marcher, s'asseoir, se lever, ramasser un objet, boire et chuter. Les données d'entraînement comptaient 1 331 enregistrements de 80 personnes, dans sept lieux.",
+      en: "A radar can flag a fall without filming the person. The Deep.Lab hackathon, at Université Paris 8, asked for six activities to be recognised from that kind of signal: walking, sitting down, standing up, picking up an object, drinking and falling. The training data held 1,331 recordings of 80 people, across seven sites.",
+    },
+    contraintes: [
+      {
+        fr: "Réseaux de neurones, modèles pré-entraînés et données externes interdits par le règlement.",
+        en: "Neural networks, pre-trained models and external data were banned by the rules.",
+      },
+      {
+        fr: "Une seule antenne : le radar mesure la vitesse vers lui ou à l'opposé, mais voit très mal les mouvements verticaux.",
+        en: "A single antenna: the radar measures speed towards or away from it, and barely sees vertical movement.",
+      },
+      {
+        fr: "Un modèle jugé sur des enregistrements dont les étiquettes restaient cachées.",
+        en: "A model judged on recordings whose labels stayed hidden.",
+      },
+      {
+        fr: "Des données non redistribuables : le dépôt reste privé et aucun enregistrement n'est montré ici.",
+        en: "Data that cannot be redistributed: the repository stays private and no recording is shown here.",
+      },
+    ],
+    decisions: [
+      {
+        choix: {
+          fr: "Valider par personne",
+          en: "Validate by person",
+        },
+        raison: {
+          fr: "Chacun a sa façon de s'asseoir ou de boire. Si la même personne figure à l'entraînement et à la validation, le modèle la reconnaît et le score monte artificiellement. Toutes les personnes servant à noter le modèle étaient donc absentes de son entraînement.",
+          en: "Everyone has their own way of sitting down or drinking. If the same person appears in both training and validation, the model recognises them and the score is inflated. Everyone used to grade the model was therefore absent from its training.",
+        },
+      },
+      {
+        choix: {
+          fr: "Montrer chaque geste en douze versions",
+          en: "Show each gesture in twelve versions",
+        },
+        raison: {
+          fr: "Avec 80 personnes, le modèle voit peu de rythmes différents. Chaque enregistrement d'entraînement est recadré, accéléré ou ralenti jusqu'à 20 %. Cette augmentation et les réglages qui l'ont accompagnée ont fait passer la validation de 0,940 à 0,945.",
+          en: "With 80 people, the model sees few different rhythms. Each training recording is cropped, sped up or slowed down by up to 20%. This augmentation, and the tuning that came with it, moved validation from 0.940 to 0.945.",
+        },
+      },
+      {
+        choix: {
+          fr: "Garder un seul modèle",
+          en: "Keep a single model",
+        },
+        raison: {
+          fr: "La version précédente combinait les votes d'un ensemble choisi parmi 32 modèles. Un LightGBM entraîné sur les versions augmentées faisait mieux en validation, avec une chaîne plus courte à rejouer et à expliquer.",
+          en: "The previous version combined votes from an ensemble picked among 32 models. One LightGBM trained on the augmented versions did better in validation, with a shorter chain to replay and explain.",
+        },
+      },
+    ],
+    resultats: [
+      {
+        fr: "En validation, marcher, s'asseoir, se lever et chuter dépassent 0,97 de F1. Ramasser et boire restent à 0,85 et 0,87 : ces deux gestes, surtout verticaux, se ressemblent pour le radar.",
+        en: "In validation, walking, sitting down, standing up and falling all exceed 0.97 F1. Picking up and drinking stay at 0.85 and 0.87: both are mostly vertical and look alike to the radar.",
+      },
+      {
+        fr: "Le score est passé de 0,945 en validation à 0,937 au classement public, puis à 0,892 au classement final.",
+        en: "The score went from 0.945 in validation to 0.937 on the public leaderboard, then 0.892 in the final ranking.",
+      },
+      {
+        fr: "Ma validation était trop optimiste : j'ai comparé des dizaines de variantes sur les mêmes découpages. Le test sur un lieu inconnu, à 0,930, donnait déjà un signal plus prudent. Je ne peux pas dire quelle part de l'écart vient de là, les étiquettes du test étant cachées.",
+        en: "My validation was too optimistic: I compared dozens of variants on the same splits. The test on an unseen site, at 0.930, was already a more cautious signal. I cannot say how much of the gap comes from that, since the test labels are hidden.",
+      },
+      {
+        fr: "Pour le prochain concours, je mettrai des personnes de côté dès le premier jour, sans jamais m'en servir pour choisir, et je fixerai d'avance un nombre maximal d'essais.",
+        en: "For the next competition, I will set people aside from day one, never use them to make a choice, and cap the number of experiments in advance.",
+      },
+    ],
+    liens: {},
   },
 ] as const;
 

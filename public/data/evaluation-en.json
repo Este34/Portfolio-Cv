@@ -1,15 +1,15 @@
 {
   "langue": "en",
   "modele": "Xenova/paraphrase-multilingual-MiniLM-L12-v2",
-  "passages": 59,
+  "passages": 69,
   "seuil": 0.22,
   "bilan": {
     "k": 4,
     "avecReponse": 14,
     "sansReponse": 4,
     "rappel": 0.8571428571428571,
-    "mrr": 0.6369047619047619,
-    "precision": 0.3090909090909091,
+    "mrr": 0.6309523809523808,
+    "precision": 0.30357142857142855,
     "silence": 0.75
   },
   "courbe": [
@@ -29,7 +29,7 @@
       "seuil": 0.22,
       "rappel": 0.8571,
       "silence": 0.75,
-      "precision": 0.3091
+      "precision": 0.3036
     },
     {
       "seuil": 0.26,
@@ -41,7 +41,7 @@
       "seuil": 0.3,
       "rappel": 0.7857,
       "silence": 0.75,
-      "precision": 0.2955
+      "precision": 0.2889
     },
     {
       "seuil": 0.34,
@@ -154,6 +154,12 @@
           "attendu": true
         },
         {
+          "id": "radar-activites-decision-0",
+          "source": "Recognising gestures by radar",
+          "score": 0.2595,
+          "attendu": false
+        },
+        {
           "id": "methode-garde",
           "source": "Method",
           "score": 0.2531,
@@ -221,16 +227,16 @@
           "attendu": false
         },
         {
+          "id": "radar-activites-role",
+          "source": "Recognising gestures by radar",
+          "score": 0.3072,
+          "attendu": false
+        },
+        {
           "id": "competences-Intelligence artificielle",
           "source": "Background",
           "score": 0.3062,
           "attendu": true
-        },
-        {
-          "id": "suite-simulateurs-prospective-resultats",
-          "source": "A suite of foresight simulators",
-          "score": 0.2953,
-          "attendu": false
         }
       ],
       "attendus": [
@@ -242,7 +248,7 @@
         "methode-Ce que je délègue",
         "methode-garde"
       ],
-      "rang": 3
+      "rang": 4
     },
     {
       "id": "reprise-interruption",
@@ -341,9 +347,9 @@
           "attendu": true
         },
         {
-          "id": "mon-rag-chiffres",
-          "source": "A RAG system written by hand",
-          "score": 0.2474,
+          "id": "radar-activites-contraintes",
+          "source": "Recognising gestures by radar",
+          "score": 0.2599,
           "attendu": false
         }
       ],

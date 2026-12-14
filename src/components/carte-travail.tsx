@@ -9,6 +9,7 @@ const BLOCS = ["bloc-bleu", "bloc-corail", "bloc-citron", "bg-trait-fort text-fo
 
 const CONFIDENTIALITE = {
   public: { fr: "dépôt public", en: "public repository" },
+  prive: { fr: "dépôt privé", en: "private repository" },
   anonymise: { fr: "sous anonymat", en: "anonymised" },
 } as const;
 
